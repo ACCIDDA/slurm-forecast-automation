@@ -50,9 +50,9 @@ def main() -> int:
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     fig_path = run_dir / "validation_figure.png"
-    gen_script = Path(__file__).resolve().parent / "generate_validation_figure.py"
+    gen_script = Path(__file__).resolve().parent / "generate_validation_figure.R"
     subprocess.run(
-        [sys.executable, str(gen_script), "--run-dir", str(run_dir), "--output", str(fig_path)],
+        ["Rscript", str(gen_script), "--run-dir", str(run_dir), "--output", str(fig_path)],
         check=True,
     )
 

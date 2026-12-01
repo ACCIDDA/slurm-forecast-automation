@@ -14,8 +14,8 @@ This directory implements a runnable **helloworld** skeleton for the workflow ou
    - Aggregates array outputs, commits/pushes to `GITHUB_REPO_DIR` (or writes a dry-run commit record), and alerts Slack with the fallback count.
 5. **Display & Trigger Analysis** (`slurm/04_display_trigger.sbatch` → `scripts/display_and_trigger.py`)
    - Submits `slurm/05_secondary_analysis.sbatch`, posts a data summary to Slack, and includes the exact `scancel <job_id>` command to cancel the analysis job if needed.
-6. **Secondary Analysis & Validation Figure** (`slurm/05_secondary_analysis.sbatch` → `scripts/run_analysis.py` + `scripts/generate_validation_figure.py`)
-   - Generates `validation_figure.png` and posts it to Slack with a reminder of the manual submit command (`sbatch slurm/06_manual_submit.sbatch`).
+6. **Secondary Analysis & Validation Figure** (`slurm/05_secondary_analysis.sbatch` → `scripts/run_analysis.py` + `scripts/generate_validation_figure.R`)
+   - Generates `validation_figure.png` via R / `ggplot2` and posts it to Slack with a reminder of the manual submit command (`sbatch slurm/06_manual_submit.sbatch`).
 7. **Failure Handler** (`slurm/on_failure.sbatch`)
    - Wired via `--dependency=afternotok:<job_id>` on every stage to alert Slack if any Slurm job fails.
 8. **Manual Submit** (`slurm/06_manual_submit.sbatch` → `scripts/manual_submit.sh`)
