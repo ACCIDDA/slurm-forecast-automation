@@ -37,7 +37,7 @@ python3 --version
 Rscript -e "library(ggplot2); library(jsonlite); cat('R plotting OK\n')"
 ```
 
-If R or those packages are not available in your default environment, load your HPC `R` module (e.g. `module load R`) or install `ggplot2` and `jsonlite`, and ensure `Rscript` is on `PATH` inside `slurm/05_secondary_analysis.sbatch`.
+If R or those packages are not available in your default environment, load your HPC `R` module (e.g. `module load r`) or install `ggplot2` and `jsonlite`, and ensure `Rscript` is on `PATH` inside `slurm/05_secondary_analysis.sbatch`.
 
 Edit `config/workflow.env` as needed:
 - Set `SLURM_ACCOUNT` and `SLURM_PARTITION` if your cluster requires `#SBATCH --account` / `--partition` (or pass `-A <account> -p <partition>` to `sbatch`).
