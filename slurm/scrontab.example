@@ -1,0 +1,11 @@
+# Example Slurm scrontab configuration for periodic workflow cycles.
+# Install on a Slurm cluster with: scrontab slurm/scrontab.example
+# (Requires Slurm >= 20.11 with Scron enabled; otherwise use `orchestrate.sh --schedule-next` or system cron.)
+
+#SCRON --job-name=forecast-cycle
+#SCRON --time=00:05:00
+#SCRON --mem=512M
+#SCRON --output=/path/to/slurm-forecast-automation/logs/scrontab_%j.out
+
+# Run every Monday at 06:00
+0 6 * * 1 /path/to/slurm-forecast-automation/slurm/orchestrate.sh
